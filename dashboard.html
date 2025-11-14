@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow - Panel</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="light-mode">
+  <!-- Barra superior -->
+  <header>
+    <h1>TaskFlow</h1>
+    <div class="header-actions">
+      <button id="theme-toggle" aria-label="Cambiar tema">
+        <span aria-hidden="true">🌙</span>
+      </button>
+      <span id="user-name" aria-live="polite">Cargando...</span>
+      <button id="logout-btn" class="btn small" aria-label="Cerrar sesión">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside aria-label="Categorías de tareas">
+      <h2>Categorías</h2>
+      <ul id="categories" role="tablist">
+        <li class="category-item active" role="tab" aria-selected="true" tabindex="0">Personal</li>
+        <li class="category-item" role="tab" aria-selected="false" tabindex="0">Trabajo</li>
+        <li class="category-item" role="tab" aria-selected="false" tabindex="0">Estudios</li>
+        <li class="category-item" role="tab" aria-selected="false" tabindex="0">Otros</li>
+      </ul>
+      <button class="btn small" aria-label="Crear nueva categoría">+ Nueva categoría</button>
+    </aside>
+
+    <!-- Área de tareas -->
+    <main aria-label="Lista de tareas">
+      <div class="task-header">
+        <h2>Tus tareas</h2>
+        <button id="add-task" class="btn primary">+ Nueva tarea</button>
+      </div>
+
+      <!-- Mini formulario integrado (oculto por defecto) -->
+      <div id="quick-task-form" class="quick-form hidden">
+        <div class="form-row">
+          <input type="text" id="quick-title" placeholder="Título de la tarea" autocomplete="off" />
+          <select id="quick-category">
+            <option value="Personal">Personal</option>
+            <option value="Trabajo" selected>Trabajo</option>
+            <option value="Estudios">Estudios</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="date-input-wrapper">
+            <!-- usamos input type="date" para mostrar calendario nativo -->
+            <input type="date" id="quick-date" placeholder="Fecha" />
+            <button type="button" class="calendar-icon" aria-label="Abrir calendario">📅</button>
+          </div>
+          <div class="priority-group">
+            <span class="priority-label">Prioridad:</span>
+            <div class="priority-buttons">
+              <button type="button" class="priority-dot low" data-priority="low" title="Baja"></button>
+              <button type="button" class="priority-dot medium active" data-priority="medium" title="Media"></button>
+              <button type="button" class="priority-dot high" data-priority="high" title="Alta"></button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="completed-label" style="display:flex;align-items:center;gap:.5rem">
+            <input type="checkbox" id="quick-completed" />
+            <span>Completada</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="cancel-quick" class="btn secondary small">Cancelar</button>
+          <button type="button" id="save-quick" class="btn primary small">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Lista de tareas -->
+      <ul id="task-list" role="list">
+        <li class="task high-priority" role="listitem">
+          <label class="task-checkbox">
+            <input type="checkbox" aria-label="Marcar tarea como completada" />
+            <span class="checkmark" aria-hidden="true"></span>
+          </label>
+          <div class="task-info">
+            <h3>Entregar informe trimestral</h3>
+            <p><strong>Categoría:</strong> Trabajo</p>
+            <p><strong>Fecha límite:</strong> <time datetime="2025-11-05">5 de noviembre de 2025</time></p>
+          </div>
+          <div class="task-actions">
+            <button aria-label="Editar tarea">✏️</button>
+            <button aria-label="Eliminar tarea">🗑️</button>
+          </div>
+        </li>
+      </ul>
+      
+      <!-- Sección de completadas -->
+      <section id="completed-section" aria-label="Tareas completadas">
+        <h3>Tareas completadas</h3>
+        <ul id="completed-task-list" role="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="JS/dashboard.js"></script>
+</body>
+</html>

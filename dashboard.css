@@ -1,0 +1,572 @@
+/* =============================================================================
+   Apple-inspired Dashboard — Refined, Airy, with Red Accent
+   Designed for clarity, depth, and elegance
+   ========================================================================== */
+
+/* ────────────────────────────────
+   🎨 Variables de diseño
+   ──────────────────────────────── */
+:root {
+  /* Light mode */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111827;
+  --text-secondary: #6b7280;
+  --accent: #ef4444;
+  --accent-hover: #dc2626;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --transition: all 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+body.dark-mode {
+  /* Dark mode */
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --card-bg: #1e293b;
+  --border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --panel-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ────────────────────────────────
+   🧱 Reset y base
+   ──────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #fbfbfd 0%, #f6f7f9 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+body.dark-mode {
+  background: linear-gradient(180deg, #0b1220 0%, #0f1724 100%);
+}
+
+/* ────────────────────────────────
+   🏠 Header
+   ──────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+body.dark-mode header {
+  background: rgba(15, 23, 42, 0.75);
+  border-bottom-color: var(--border);
+}
+
+header h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.3px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+/* ────────────────────────────────
+   📐 Layout principal
+   ──────────────────────────────── */
+.main-container {
+  max-width: 1240px;
+  margin: 32px auto;
+  display: flex;
+  gap: 32px;
+  padding: 0 24px;
+}
+
+/* ────────────────────────────────
+   🗂 Sidebar
+   ──────────────────────────────── */
+aside {
+  width: 256px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+}
+
+aside h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+#categories {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+#categories .category-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.98rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#categories .category-item.active,
+#categories .category-item:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.22);
+}
+
+.category-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  margin-left: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+#categories .category-item:hover .category-delete {
+  opacity: 1;
+}
+
+.category-delete:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--accent);
+}
+
+body.dark-mode .category-delete:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ────────────────────────────────
+   📝 Área principal (tareas + formulario)
+   ──────────────────────────────── */
+main {
+  flex: 1;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.task-header h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+/* ────────────────────────────────
+   📋 Mini formulario rápido
+   ──────────────────────────────── */
+.quick-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 28px;
+  transition: var(--transition);
+}
+
+.quick-form.hidden {
+  display: none;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.form-row > * {
+  flex: 1;
+  min-width: 180px;
+}
+
+#quick-title,
+#quick-category,
+#quick-date {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  background: var(--card-bg);
+  color: var(--text);
+  transition: var(--transition);
+  width: 100%;
+  font-weight: 500;
+}
+
+#quick-title:focus,
+#quick-category:focus,
+#quick-date:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+
+.date-input-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+
+.calendar-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-icon:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.dark-mode .calendar-icon:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#quick-date {
+  padding-left: 44px;
+}
+
+.priority-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.priority-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.priority-dot.low { background: var(--success); }
+.priority-dot.medium { background: var(--warning); }
+.priority-dot.high { background: var(--danger); }
+
+.priority-dot.active {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px rgba(239, 68, 68, 0.35);
+}
+
+body.dark-mode .priority-dot.active {
+  box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px rgba(239, 68, 68, 0.5);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+/* ────────────────────────────────
+   🖱 Botones
+   ──────────────────────────────── */
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
+.btn.small {
+  padding: 9px 16px;
+  font-size: 0.94rem;
+}
+
+.btn + .btn { margin-left: 12px; }
+
+.btn.secondary {
+  background: #f3f4f6;
+  color: var(--text-secondary);
+}
+
+body.dark-mode .btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+/* ────────────────────────────────
+   ✅ Lista de tareas
+   ──────────────────────────────── */
+#task-list,
+#completed-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+}
+
+.task:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+.task .task-info {
+  flex: 1;
+  margin: 0 16px;
+}
+
+.task h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.task p {
+  margin: 4px 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.task .task-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.task .task-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.task .task-actions button:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--accent);
+}
+
+body.dark-mode .task .task-actions button:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.task .task-checkbox {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Prioridad */
+.task.high-priority { border-left: 4px solid var(--danger); }
+.task.medium-priority { border-left: 4px solid var(--warning); }
+.task.low-priority { border-left: 4px solid var(--success); }
+
+/* Completadas */
+.task.completed {
+  opacity: 0.78;
+  background: var(--card-bg);
+  text-decoration: line-through;
+}
+
+.task.completed .edit-task {
+  display: none !important;
+}
+
+/* Sección completadas */
+#completed-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+#completed-section h3 {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+/* ────────────────────────────────
+   🧩 Utilidades
+   ──────────────────────────────── */
+.no-tasks {
+  color: var(--text-secondary);
+  padding: 24px;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* ────────────────────────────────
+   📱 Responsive
+   ──────────────────────────────── */
+@media (max-width: 960px) {
+  .main-container {
+    flex-direction: column;
+    padding: 20px;
+    margin-top: 24px;
+  }
+  aside {
+    width: 100%;
+    order: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 16px 20px;
+  }
+  header h1 {
+    font-size: 1.2rem;
+  }
+  .task-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .task {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-row > * {
+    min-width: auto;
+  }
+  .quick-form {
+    padding: 18px;
+  }
+}
+
+/* ────────────────────────────────
+   🌀 Scroll personalizado
+   ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ────────────────────────────────
+   🗓 Flatpickr (calendario)
+   ──────────────────────────────── */
+.flatpickr-input {
+  background: var(--card-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 12px 14px !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
